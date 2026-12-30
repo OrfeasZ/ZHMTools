@@ -466,7 +466,7 @@ void SUIControlBlueprint::WriteSimpleJson(void* p_Object, std::ostream& p_Stream
 		s_HasSpecialMethods = true;
 
 		if (ESpecialMethod.find(i) == ESpecialMethod.end())
-			p_Stream << simdjson::as_json_string(i);
+			p_Stream << simdjson::as_json_string(static_cast<uint64_t>(i));
 		else
 			p_Stream << simdjson::as_json_string(ESpecialMethod[i]);
 	}
