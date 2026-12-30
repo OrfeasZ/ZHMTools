@@ -12,7 +12,7 @@ target_link_libraries(NavTool PUBLIC
 	NavWeakness
 )
 
-if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "MSVC" AND NOT APPLE)
 	target_link_options(NavTool PRIVATE "-static")
 endif()
 
