@@ -20,9 +20,14 @@
 #include <Generated/KNT/ZHMEnums.h>
 #endif
 
-std::recursive_mutex IZHMTypeInfo::g_TypeRegistryMutex;
 std::unordered_map<std::string, IZHMTypeInfo*>* IZHMTypeInfo::g_TypeRegistry = nullptr;
 ZHMTypeInfo::PrimitiveRegistrar IZHMTypeInfo::g_PrimitiveRegistrar;
+
+std::recursive_mutex& IZHMTypeInfo::GetTypeRegistryMutex()
+{
+	static std::recursive_mutex s_Mutex;
+	return s_Mutex;
+}
 
 class ZHMEnumTypeInfo : public IZHMTypeInfo
 {
@@ -371,7 +376,7 @@ private:
 
 IZHMTypeInfo* IZHMTypeInfo::GetTypeByName(const std::string& p_Name)
 {
-	std::lock_guard s_Lock(g_TypeRegistryMutex);
+	std::lock_guard s_Lock(GetTypeRegistryMutex());
 
 	auto it = g_TypeRegistry->find(p_Name);
 

@@ -27,7 +27,7 @@ private:
 		PrimitiveRegistrar() { IZHMTypeInfo::RegisterPrimitiveTypes(); }
 	};
 
-	static std::recursive_mutex g_TypeRegistryMutex;
+	static std::recursive_mutex& GetTypeRegistryMutex();
 	static std::unordered_map<std::string, IZHMTypeInfo*>* g_TypeRegistry;
 	static PrimitiveRegistrar g_PrimitiveRegistrar;
 	static void RegisterPrimitiveTypes();
@@ -72,7 +72,7 @@ public:
 		m_CheckEquals(p_CheckEquals),
 		m_DestroyObject(p_DestroyObject)
 	{
-		std::lock_guard s_Lock(g_TypeRegistryMutex);
+		std::lock_guard s_Lock(GetTypeRegistryMutex());
 
 		if (g_TypeRegistry == nullptr)
 			g_TypeRegistry = new std::unordered_map<std::string, IZHMTypeInfo*>();

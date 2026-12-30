@@ -10,6 +10,6 @@ target_include_directories(PropertyBundler PRIVATE
 	${CMAKE_CURRENT_SOURCE_DIR}/Src
 )
 
-if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "MSVC" AND NOT APPLE)
 	target_link_options(PropertyBundler PRIVATE "-static")
 endif()

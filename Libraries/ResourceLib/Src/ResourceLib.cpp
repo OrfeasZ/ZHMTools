@@ -2,6 +2,7 @@
 
 #include "Resources.h"
 
+#include <algorithm>
 #include <cstring>
 
 #include "Util/PortableIntrinsics.h"
@@ -16,7 +17,10 @@ static auto g_DefaultAllocator = new Allocator {
 #elif __EMSCRIPTEN__
 		return malloc((p_Size + (p_Alignment - 1)) & (-p_Alignment));
 #else
-		return std::aligned_alloc(p_Alignment, p_Size);
+		// Some platforms (e.g. macOS) return null if the alignment is smaller than a pointer, or if the
+		// size isn't a multiple of the alignment, so round both up.
+		const auto s_Alignment = std::max(p_Alignment, sizeof(void*));
+		return std::aligned_alloc(s_Alignment, c_get_aligned(p_Size, s_Alignment));
 #endif
 	},
 	.Free = [](void* p_Ptr) 

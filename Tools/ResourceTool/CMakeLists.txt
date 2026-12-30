@@ -15,9 +15,14 @@ target_link_libraries(ResourceTool PUBLIC
 	ResourceLib_KNT
 )
 
-# Make the binary load ResourceLib_*.so from the directory it sits in,
-# so it remains runnable after being moved alongside its .so files.
-if(UNIX AND NOT APPLE)
+# Make the binary load ResourceLib_*.so/.dylib from the directory it sits in,
+# so it remains runnable after being moved alongside its libraries.
+if(APPLE)
+	set_target_properties(ResourceTool PROPERTIES
+		BUILD_RPATH "@loader_path"
+		INSTALL_RPATH "@loader_path"
+	)
+elseif(UNIX)
 	set_target_properties(ResourceTool PROPERTIES
 		BUILD_RPATH "$ORIGIN"
 		INSTALL_RPATH "$ORIGIN"
