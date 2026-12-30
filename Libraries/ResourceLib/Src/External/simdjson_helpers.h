@@ -1,10 +1,19 @@
 #pragma once
 
+#include <stdexcept>
+#include <string>
+
 #include "simdjson.h"
 #include "ZHM/ZString.h"
 
 namespace simdjson
 {
+	inline void check_fixed_array_index(size_t p_Index, size_t p_Capacity)
+	{
+		if (p_Index >= p_Capacity)
+			throw std::runtime_error("JSON array has too many elements for a fixed array of size " + std::to_string(p_Capacity) + ".");
+	}
+
 	inline int8_t from_json_int8(simdjson::ondemand::value p_Value)
 	{
 		return static_cast<int8_t>(static_cast<int64_t>(p_Value));

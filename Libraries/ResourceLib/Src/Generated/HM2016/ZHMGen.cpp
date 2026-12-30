@@ -3697,6 +3697,7 @@ void SKnowledgeSaveData::FromSimpleJson(simdjson::ondemand::value p_Document, vo
 	size_t s_Index0 = 0;
 	for (simdjson::ondemand::value s_Item0 : p_Document["m_aGoalKeys"])
 	{
+		simdjson::check_fixed_array_index(s_Index0, s_Object->m_aGoalKeys.size());
 		s_Object->m_aGoalKeys[s_Index0] = static_cast<EAIGoal>(ZHMEnums::GetEnumValueByName("EAIGoal", std::string_view(s_Item0)));
 		++s_Index0;
 	}
@@ -3706,6 +3707,7 @@ void SKnowledgeSaveData::FromSimpleJson(simdjson::ondemand::value p_Document, vo
 	size_t s_Index0 = 0;
 	for (simdjson::ondemand::value s_Item0 : p_Document["m_aGoals"])
 	{
+		simdjson::check_fixed_array_index(s_Index0, s_Object->m_aGoals.size());
 		SActorGoalSaveData::FromSimpleJson(s_Item0, &s_Object->m_aGoals[s_Index0]);
 		++s_Index0;
 	}
@@ -11400,6 +11402,7 @@ void SCrowdCells::FromSimpleJson(simdjson::ondemand::value p_Document, void* p_T
 	size_t s_Index0 = 0;
 	for (simdjson::ondemand::value s_Item0 : p_Document["m_cells"])
 	{
+		simdjson::check_fixed_array_index(s_Index0, s_Object->m_cells.size());
 		s_Object->m_cells[s_Index0] = simdjson::from_json_uint8(s_Item0);
 		++s_Index0;
 	}
@@ -35595,6 +35598,7 @@ void SUITestData::FromSimpleJson(simdjson::ondemand::value p_Document, void* p_T
 	size_t s_Index0 = 0;
 	for (simdjson::ondemand::value s_Item0 : p_Document["aFixedArray"])
 	{
+		simdjson::check_fixed_array_index(s_Index0, s_Object->aFixedArray.size());
 		s_Object->aFixedArray[s_Index0] = simdjson::from_json_int32(s_Item0);
 		++s_Index0;
 	}
@@ -37232,6 +37236,7 @@ void ZCurve::FromSimpleJson(simdjson::ondemand::value p_Document, void* p_Target
 		size_t s_Index1 = 0;
 		for (simdjson::ondemand::value s_Item1 : s_Item0)
 		{
+			simdjson::check_fixed_array_index(s_Index1, s_Object->data[s_Index0].size());
 			s_Object->data[s_Index0][s_Index1] = simdjson::from_json_float32(s_Item1);
 			++s_Index1;
 		}
